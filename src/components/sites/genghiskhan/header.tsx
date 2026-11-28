@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils";
 import { optimizedSrc } from "@/image-loader";
 import { ASSETS, NAV_LINKS, SOCIAL } from "./data";
 import { FacebookIcon, InstagramIcon, MapMarkedIcon } from "./brand-icons";
+import { translateBlogPath } from "./blog/slugs";
 import { LANG_NAMES, LANGS, localizedPath, splitLangPath } from "./i18n/config";
 import { useI18n } from "./i18n/context";
 
@@ -21,7 +22,7 @@ function LanguageSwitcher({ path, className }: { path: string; className?: strin
         {LANGS.map((l) => (
           <li key={l}>
             <a
-              href={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${localizedPath(l, path)}`}
+              href={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${localizedPath(l, translateBlogPath(path, lang, l))}`}
               hrefLang={l}
               lang={l}
               title={LANG_NAMES[l]}
@@ -119,17 +120,17 @@ export function Header() {
               className="size-[70px]"
             />
           </Link>
-          <nav className="ml-[47px] hidden lg:block" aria-label="Main">
+          <nav className="ml-[24px] hidden lg:block xl:ml-[47px]" aria-label="Main">
             <ul className="flex items-center">
               {NAV_LINKS.map((link) => (
                 <li key={link.key}>
                   <Link
                     href={localizedPath(lang, link.href)}
-                    className={`group relative block px-[19.5px] py-[10px] text-[13px] uppercase leading-[20px] tracking-[-0.3px] text-white`}
+                    className="group relative block whitespace-nowrap px-[12px] py-[10px] text-[13px] uppercase leading-[20px] tracking-[-0.3px] text-white xl:px-[19.5px]"
                   >
                     {t.nav[link.key]}
                     <span
-                      className={`absolute bottom-[3px] left-[19.5px] right-[19.5px] h-[2px] origin-left bg-[#cfa670] transition-transform duration-300 ${
+                      className={`absolute bottom-[3px] left-[12px] right-[12px] h-[2px] xl:left-[19.5px] xl:right-[19.5px] origin-left bg-[#cfa670] transition-transform duration-300 ${
                         isActive(link.href) ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
                       }`}
                     />

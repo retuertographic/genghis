@@ -18,6 +18,7 @@ export const en = {
       awards: { title: "Awards", description: "Genghis Khan Grill has earned the TripAdvisor Travellers' Choice Award 2025." },
       contact: { title: "Contact", description: "Address, opening hours, phones, email, map and frequently asked questions." },
       tc: { title: "Terms and Conditions", description: "Terms and conditions of our discount coupons and gift cards." },
+      blog: { title: "Blog", description: "Stories, tips and guides from Genghis Khan Grill: our tabletop grill, the menu, La Caleta and how to plan your visit." },
       notFound: { title: "Page not found", description: "The page you were looking for doesn't exist." },
     },
   },
@@ -33,6 +34,7 @@ export const en = {
       awards: "Awards",
       contact: "Contact",
       tc: "T&C",
+      blog: "Blog",
     },
     header: {
       tagline: "Genghis Khan, Innovative Grill",
@@ -248,6 +250,27 @@ export const en = {
       subject: "Gift card request",
       thanks: "Thank you! Your email app has been opened so you can send your request to",
     },
+  },
+
+  blog: {
+    script: "Stories from the grill",
+    title: "Blog",
+    intro: "Stories, tips and guides about our tabletop grill, the menu, La Caleta and how to plan your visit.",
+    sectionsLabel: "Blog sections",
+    read: "Read",
+    readingTime: "min read",
+    published: "Published",
+    allArticles: "All articles",
+    backToBlog: "Back to the blog",
+    related: "You may also like",
+    latest: "Latest from the blog",
+    viewAll: "View all articles",
+    share: "Share",
+    copyLink: "Copy link",
+    linkCopied: "Link copied",
+    ctaTitle: "Ready to light the grill?",
+    ctaText: "Book your table at Genghis Khan, Innovative Grill in La Caleta, open every day from 13:30 to 23:00.",
+    seeMenu: "See the menu",
   },
 
   notFound: {

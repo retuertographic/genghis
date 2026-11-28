@@ -14,6 +14,7 @@ export const it: Dictionary = {
       awards: { title: "Riconoscimenti", description: "Genghis Khan Grill ha ricevuto il TripAdvisor Travellers' Choice Award 2025." },
       contact: { title: "Contatti", description: "Indirizzo, orari di apertura, telefoni, email, mappa e domande frequenti." },
       tc: { title: "Termini e condizioni", description: "Termini e condizioni dei nostri buoni sconto e delle nostre carte regalo." },
+      blog: { title: "Blog", description: "Storie, consigli e guide di Genghis Khan Grill: la nostra griglia al tavolo, il menù, La Caleta e come pianificare la tua visita." },
       notFound: { title: "Pagina non trovata", description: "La pagina che cercavi non esiste." },
     },
   },
@@ -28,6 +29,7 @@ export const it: Dictionary = {
       awards: "Riconoscimenti",
       contact: "Contatti",
       tc: "Termini",
+      blog: "Blog",
     },
     header: {
       tagline: "Genghis Khan, Innovative Grill",
@@ -243,6 +245,27 @@ export const it: Dictionary = {
       subject: "Richiesta di carta regalo",
       thanks: "Grazie! Si è aperta la tua app di posta per inviare la richiesta a",
     },
+  },
+
+  blog: {
+    script: "Storie dalla griglia",
+    title: "Blog",
+    intro: "Storie, consigli e guide sulla nostra griglia al tavolo, il menù, La Caleta e come pianificare la tua visita.",
+    sectionsLabel: "Sezioni del blog",
+    read: "Leggi",
+    readingTime: "min di lettura",
+    published: "Pubblicato il",
+    allArticles: "Tutti gli articoli",
+    backToBlog: "Torna al blog",
+    related: "Potrebbe interessarti anche",
+    latest: "Ultimi articoli dal blog",
+    viewAll: "Vedi tutti gli articoli",
+    share: "Condividi",
+    copyLink: "Copia link",
+    linkCopied: "Link copiato",
+    ctaTitle: "Pronto ad accendere la griglia?",
+    ctaText: "Prenota il tuo tavolo da Genghis Khan, Innovative Grill a La Caleta, aperto tutti i giorni dalle 13:30 alle 23:00.",
+    seeMenu: "Vedi il menù",
   },
 
   notFound: {
