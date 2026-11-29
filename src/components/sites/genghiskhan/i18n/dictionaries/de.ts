@@ -14,6 +14,7 @@ export const de: Dictionary = {
       awards: { title: "Auszeichnungen", description: "Genghis Khan Grill wurde mit dem TripAdvisor Travellers' Choice Award 2025 ausgezeichnet." },
       contact: { title: "Kontakt", description: "Adresse, Öffnungszeiten, Telefonnummern, E-Mail, Karte und häufig gestellte Fragen." },
       tc: { title: "Allgemeine Geschäftsbedingungen", description: "Geschäftsbedingungen für unsere Rabattgutscheine und Geschenkkarten." },
+      blog: { title: "Blog", description: "Geschichten, Tipps und Ratgeber vom Genghis Khan Grill: unser Tischgrill, die Speisekarte, La Caleta und die Planung Ihres Besuchs." },
       notFound: { title: "Seite nicht gefunden", description: "Die gesuchte Seite existiert nicht." },
     },
   },
@@ -28,6 +29,7 @@ export const de: Dictionary = {
       awards: "Auszeichnungen",
       contact: "Kontakt",
       tc: "AGB",
+      blog: "Blog",
     },
     header: {
       tagline: "Genghis Khan, Innovative Grill",
@@ -243,6 +245,27 @@ export const de: Dictionary = {
       subject: "Anfrage Geschenkkarte",
       thanks: "Vielen Dank! Ihr E-Mail-Programm wurde geöffnet, damit Sie Ihre Anfrage senden können an",
     },
+  },
+
+  blog: {
+    script: "Geschichten vom Grill",
+    title: "Blog",
+    intro: "Geschichten, Tipps und Ratgeber rund um unseren Tischgrill, die Speisekarte, La Caleta und die Planung Ihres Besuchs.",
+    sectionsLabel: "Blog-Kategorien",
+    read: "Weiterlesen",
+    readingTime: "Min. Lesezeit",
+    published: "Veröffentlicht",
+    allArticles: "Alle Artikel",
+    backToBlog: "Zurück zum Blog",
+    related: "Das könnte Sie auch interessieren",
+    latest: "Neu im Blog",
+    viewAll: "Alle Artikel ansehen",
+    share: "Teilen",
+    copyLink: "Link kopieren",
+    linkCopied: "Link kopiert",
+    ctaTitle: "Bereit, den Grill anzuheizen?",
+    ctaText: "Reservieren Sie Ihren Tisch im Genghis Khan, Innovative Grill in La Caleta – täglich geöffnet von 13:30 bis 23:00 Uhr.",
+    seeMenu: "Zur Speisekarte",
   },
 
   notFound: {

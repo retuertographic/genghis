@@ -8,6 +8,7 @@ import { BookNowButton } from "./booking-modal";
 import { Galleries } from "./gallery";
 import { ReadMore } from "./read-more";
 import { Reveal } from "./reveal";
+import { LatestPosts } from "./blog/blog-pages";
 import { RestaurantJsonLd } from "./structured-data";
 import { Tilt } from "./tilt";
 import {
@@ -194,6 +195,7 @@ export function GenghisKhanHome({ lang }: { lang: Lang }) {
       <FeatureCards lang={lang} />
       <GourmetBanner lang={lang} />
       <TimeToExperience t={t} />
+      <LatestPosts lang={lang} />
       <ReviewsSection lang={lang} />
       <InstagramSection lang={lang} />
     </>

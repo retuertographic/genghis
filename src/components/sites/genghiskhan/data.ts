@@ -16,6 +16,7 @@ export const NAV_LINKS = [
   { key: "lambShoulder", href: "/lamb-shoulder/" },
   { key: "about", href: "/about/" },
   { key: "awards", href: "/awards/" },
+  { key: "blog", href: "/blog/" },
   { key: "contact", href: "/contact/" },
 ] as const;
 
@@ -24,6 +25,7 @@ export const QUICK_LINKS = [
   { key: "bookings", href: "/bookings/" },
   { key: "menu", href: "/menu/" },
   { key: "about", href: "/about/" },
+  { key: "blog", href: "/blog/" },
   { key: "tc", href: "/tc/" },
   { key: "contact", href: "/contact/" },
 ] as const;

@@ -14,6 +14,7 @@ export const nl: Dictionary = {
       awards: { title: "Onderscheidingen", description: "Genghis Khan Grill heeft de TripAdvisor Travellers' Choice Award 2025 gewonnen." },
       contact: { title: "Contact", description: "Adres, openingstijden, telefoonnummers, e-mail, kaart en veelgestelde vragen." },
       tc: { title: "Algemene voorwaarden", description: "Voorwaarden van onze kortingsbonnen en cadeaubonnen." },
+      blog: { title: "Blog", description: "Verhalen, tips en gidsen van Genghis Khan Grill: onze grill aan tafel, de menukaart, La Caleta en hoe u uw bezoek plant." },
       notFound: { title: "Pagina niet gevonden", description: "De pagina die u zocht bestaat niet." },
     },
   },
@@ -28,6 +29,7 @@ export const nl: Dictionary = {
       awards: "Onderscheidingen",
       contact: "Contact",
       tc: "Voorwaarden",
+      blog: "Blog",
     },
     header: {
       tagline: "Genghis Khan, Innovative Grill",
@@ -243,6 +245,27 @@ export const nl: Dictionary = {
       subject: "Aanvraag cadeaubon",
       thanks: "Bedankt! Uw e-mailprogramma is geopend, zodat u uw aanvraag kunt versturen naar",
     },
+  },
+
+  blog: {
+    script: "Verhalen van de grill",
+    title: "Blog",
+    intro: "Verhalen, tips en gidsen over onze grill aan tafel, de menukaart, La Caleta en hoe u uw bezoek plant.",
+    sectionsLabel: "Blogrubrieken",
+    read: "Lezen",
+    readingTime: "min leestijd",
+    published: "Gepubliceerd",
+    allArticles: "Alle artikelen",
+    backToBlog: "Terug naar de blog",
+    related: "Misschien ook interessant",
+    latest: "Nieuw op de blog",
+    viewAll: "Bekijk alle artikelen",
+    share: "Delen",
+    copyLink: "Link kopiëren",
+    linkCopied: "Link gekopieerd",
+    ctaTitle: "Klaar om de grill aan te steken?",
+    ctaText: "Reserveer uw tafel bij Genghis Khan, Innovative Grill in La Caleta, elke dag geopend van 13:30 tot 23:00.",
+    seeMenu: "Bekijk de menukaart",
   },
 
   notFound: {

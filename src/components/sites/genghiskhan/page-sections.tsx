@@ -18,7 +18,7 @@ export function PageBanner({
 }: {
   image: string;
   script: string;
-  lines: [string, string];
+  lines: string[];
   nextColor?: string;
   overlay?: string;
 }) {
@@ -29,8 +29,11 @@ export function PageBanner({
           <Script>{script}</Script>
         </Reveal>
         <Reveal delay={150}>
-          <Display className="mt-[15px]">{lines[0]}</Display>
-          <Display className="mt-[15px]">{lines[1]}</Display>
+          {lines.map((line) => (
+            <Display key={line} className="mt-[15px]">
+              {line}
+            </Display>
+          ))}
         </Reveal>
       </div>
       <Tilt position="bottom" fill={nextColor} />

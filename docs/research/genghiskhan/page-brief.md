@@ -79,3 +79,13 @@ The site answers `403` to headless browsers, so the page HTML and its assets wer
 - The hero and page banners are preloaded (`priority`); fonts used only below the fold are not preloaded.
 - The menu sends only the current language to the browser (`menu/menu-strings.ts` stays on the server) and loads a category's large photo only when it is opened.
 - `sitemap.xml` (all pages × 6 languages with hreflang) and `robots.txt` are generated (`src/app/sitemap.ts`, `src/app/robots.ts`). Home pages carry schema.org `Restaurant` JSON-LD; every page has Open Graph/Twitter tags with the sharing image.
+
+## Blog
+
+- Routes: `/blog/`, `/blog/<section>/` and `/blog/<section>/<article>/` in every language, with translated slugs (`src/app/(en)/blog/…`, `src/app/[lang]/blog/…`, all pointing to `components/sites/genghiskhan/blog/routes.tsx`).
+- `blog/posts.ts`: the three sections and twelve articles (ids, section, publication date). Newest first; the home page shows the three latest.
+- `blog/content/<lang>.ts`: titles, excerpts, image alt texts and the article bodies in light Markdown (`## `, `- `, `**bold**`, `[label](href)`), rendered by `blog/markdown.tsx`. Server only.
+- `blog/slugs/<lang>.ts`: URL slugs per language; also used by the header so the language switcher opens the same article in another language.
+- To add an article: add its id to `POST_IDS` and `POSTS` (with date and section), put the cover photo in `public/sites/genghiskhan/blog/<id>.jpg` (credit it in `CREDITS.md`), and add its texts and slug to every `content/<lang>.ts` and `slugs/<lang>.ts`. The sitemap, `llms.txt` list (update by hand), cards and related articles follow.
+- Articles carry schema.org `BlogPosting` + `BreadcrumbList`, Open Graph with the cover photo, share buttons (WhatsApp, Facebook, X, copy link), related articles and a booking call to action.
+- Covers: five of the restaurant's own photos and seven Magnific/Freepik free stock photos (not AI), credited in `public/sites/genghiskhan/blog/CREDITS.md`.

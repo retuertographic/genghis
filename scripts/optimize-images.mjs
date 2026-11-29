@@ -7,7 +7,7 @@ import sharp from "sharp";
 const ROOT = new URL("../public/sites/genghiskhan/", import.meta.url).pathname;
 const OUT = join(ROOT, "_img");
 const WIDTHS = [64, 128, 256, 384, 640, 828, 1080, 1200, 1920]; // keep in sync with src/image-loader.ts
-const SOURCES = ["images", "instagram", "menu", "reviews"];
+const SOURCES = ["images", "instagram", "menu", "reviews", "blog"];
 
 function* walk(dir) {
   for (const name of readdirSync(dir)) {
