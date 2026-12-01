@@ -1,5 +1,11 @@
 import type { ScheduledLotSlugs } from "../../../posts";
-import { lot1 as en } from "../en/lot-1";
 
-/** Placeholder until the translation is added. */
-export const lot1: ScheduledLotSlugs = en;
+export const lot1: ScheduledLotSlugs = {
+  "christmas-groups": "cenas-de-navidad-en-grupo",
+  "new-year-terrace": "ano-nuevo-en-la-terraza",
+  "winter-outdoor-dining": "invierno-cenar-al-aire-libre-tenerife",
+  "carnival-dinner": "cena-carnaval-tenerife",
+  "valentines-dinner": "cena-romantica-para-dos",
+  "house-sauces": "guia-salsas-de-la-casa",
+  "easter-costa-adeje": "semana-santa-costa-adeje",
+};

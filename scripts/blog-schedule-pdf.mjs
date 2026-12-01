@@ -1,11 +1,10 @@
 // Builds docs/blog/programacion-blog.pdf: the blog calendar (published + scheduled articles) and the full text of
 // every article in the six languages, with its cover photo. Run with `npm run blog:pdf` (after `npm run images`).
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { chromium } from "playwright";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const TMP = join(ROOT, ".blog-pdf-tmp");
@@ -22,6 +21,8 @@ execFileSync(
   { cwd: ROOT, stdio: "inherit" },
 );
 const require = createRequire(import.meta.url);
+// Playwright is required (not imported) so a global install on NODE_PATH also works.
+const { chromium } = require("playwright");
 const lib = (p) => require(join(TMP, "components/sites/genghiskhan/blog", p));
 const { POSTS, blogToday } = lib("posts.js");
 const { getBlogContent, readingMinutes } = lib("content/index.js");
@@ -33,6 +34,14 @@ const LANGS = [
 const content = Object.fromEntries(LANGS.map(([l]) => [l, getBlogContent(l)]));
 const today = blogToday();
 const chronological = [...POSTS].sort((a, b) => a.date.localeCompare(b.date));
+// Covers are embedded as small JPEGs (640 px) to keep the PDF light enough to email.
+const sharp = require("sharp");
+const coverFiles = {};
+mkdirSync(join(TMP, "covers"), { recursive: true });
+for (const p of POSTS) {
+  coverFiles[p.id] = join(TMP, "covers", `${p.id}.jpg`);
+  await sharp(join(ROOT, `public/sites/genghiskhan/blog/${p.id}.jpg`)).resize(640).jpeg({ quality: 72, mozjpeg: true }).toFile(coverFiles[p.id]);
+}
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const fmt = (iso) => new Intl.DateTimeFormat("es", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(iso));
@@ -50,10 +59,7 @@ const markdown = (lang, body) =>
     if (lines.every((l) => l.startsWith("- "))) return `<ul>${lines.map((l) => `<li>${inline(lang, l.slice(2))}</li>`).join("")}</ul>`;
     return `<p>${inline(lang, lines.join(" "))}</p>`;
   }).join("\n");
-const cover = (id) => {
-  const webp = join(ROOT, `public/sites/genghiskhan/_img/blog/${id}-828.webp`);
-  return pathToFileURL(existsSync(webp) ? webp : join(ROOT, `public/sites/genghiskhan/blog/${id}.jpg`)).href;
-};
+const cover = (id) => pathToFileURL(coverFiles[id]).href;
 const status = (p) => (p.date <= today ? `<span class="st pub">Publicado</span>` : `<span class="st sch">Programado</span>`);
 
 const calendar = chronological.map((p, i) => `

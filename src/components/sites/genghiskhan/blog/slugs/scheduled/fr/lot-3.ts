@@ -1,5 +1,10 @@
 import type { ScheduledLotSlugs } from "../../../posts";
-import { lot3 as en } from "../en/lot-3";
 
-/** Placeholder until the translation is added. */
-export const lot3: ScheduledLotSlugs = en;
+export const lot3: ScheduledLotSlugs = {
+  "summer-seafood": "poissons-et-fruits-de-mer-legers-en-ete",
+  "friends-celebrations": "evjf-evg-et-fetes-entre-amis",
+  "doneness-guide": "guide-des-cuissons-saignant-a-bien-cuit",
+  "charcoal-flavour": "pourquoi-le-charbon-change-le-gout",
+  "weeknight-dinner": "diner-en-semaine",
+  "lamb-beyond-shoulder": "cotelettes-d-agneau-de-lait",
+};

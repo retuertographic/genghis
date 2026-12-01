@@ -1,5 +1,10 @@
 import type { ScheduledLotSlugs } from "../../../posts";
-import { lot4 as en } from "../en/lot-4";
 
-/** Placeholder until the translation is added. */
-export const lot4: ScheduledLotSlugs = en;
+export const lot4: ScheduledLotSlugs = {
+  "birthdays-anniversaries": "verjaardagen-en-jubilea",
+  "sharing-plates": "samen-delen-aan-tafel",
+  "autumn-terrace-nights": "herfstavonden-op-het-terras",
+  "travellers-choice-anniversary": "wat-onze-gasten-ons-vertellen",
+  "christmas-gift-card": "cadeaubon-voor-kerst",
+  "company-dinners": "bedrijfsdiners-en-groepsreserveringen",
+};

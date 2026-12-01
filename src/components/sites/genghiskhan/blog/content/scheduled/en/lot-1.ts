@@ -258,7 +258,7 @@ Our Kids' Menu includes Fish Fingers (dish 151, 8,5 €), Sausage with Egg (dish
 
 ## Sharing with family and friends
 
-Easter gatherings often mean bigger tables. The Grilled Meat Tower (dish 50, 25,5 €) is made for passing around, and lamb, a traditional Easter favourite in many countries, takes centre stage in our Top #1, the Genghis Khan Lamb Shoulder (dish 100, 55 €). Seafood lovers can choose Grilled Cuttlefish (dish 140, 26 €) or the Octopus Tentacle (dish 146, 24,5 €), with Sautéed Mixed Vegetables (dish 134, 7,5 €) and French Fries (dish 130, 5 €) on the side. If you prefer not to cook, just tell the staff and the kitchen team will do it for you.
+Easter gatherings often mean bigger tables. The Grilled Meat Tower (dish 50, 25,5 €) is made for passing around, and lamb, a traditional Easter favourite in many countries, takes centre stage in our Top #1, the Genghis Khan Lamb Shoulder (dish 100, 55 €). Seafood lovers can choose Grilled Cuttlefish (dish 140, 26,5 €) or the Octopus Tentacle (dish 146, 24,5 €), with Sautéed Mixed Vegetables (dish 134, 7,5 €) and French Fries (dish 130, 5 €) on the side. If you prefer not to cook, just tell the staff and the kitchen team will do it for you.
 
 ## Book ahead for the holidays
 
