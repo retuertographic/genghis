@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { BLOG_SECTIONS, POSTS } from "@/components/sites/genghiskhan/blog/posts";
+import { BLOG_SECTIONS, PUBLISHED_POSTS as POSTS } from "@/components/sites/genghiskhan/blog/posts";
 import { blogNeutralPath } from "@/components/sites/genghiskhan/blog/slugs";
 import { SITE_URL } from "@/components/sites/genghiskhan/data";
 import { LANGS, localizedPath, type Lang } from "@/components/sites/genghiskhan/i18n";

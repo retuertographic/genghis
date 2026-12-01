@@ -1,14 +1,32 @@
 import { localizedPath, type Lang } from "../../i18n/config";
-import { POSTS, type BlogSlugs, type PostId, type SectionId } from "../posts";
+import { POSTS, type BaseBlogSlugs, type BlogSlugs, type PostId, type ScheduledLotSlugs, type SectionId } from "../posts";
 import { de } from "./de";
 import { en } from "./en";
 import { es } from "./es";
 import { fr } from "./fr";
 import { it } from "./it";
 import { nl } from "./nl";
+import { scheduledSlugs as deScheduled } from "./scheduled/de";
+import { scheduledSlugs as enScheduled } from "./scheduled/en";
+import { scheduledSlugs as esScheduled } from "./scheduled/es";
+import { scheduledSlugs as frScheduled } from "./scheduled/fr";
+import { scheduledSlugs as itScheduled } from "./scheduled/it";
+import { scheduledSlugs as nlScheduled } from "./scheduled/nl";
+
+const merge = (base: BaseBlogSlugs, scheduled: ScheduledLotSlugs): BlogSlugs => ({
+  sections: base.sections,
+  posts: { ...base.posts, ...scheduled } as BlogSlugs["posts"],
+});
 
 /** URL slugs of every language. Small on purpose: the header's language switcher needs them in the browser. */
-const SLUGS: Record<Lang, BlogSlugs> = { en, es, de, fr, it, nl };
+const SLUGS: Record<Lang, BlogSlugs> = {
+  en: merge(en, enScheduled),
+  es: merge(es, esScheduled),
+  de: merge(de, deScheduled),
+  fr: merge(fr, frScheduled),
+  it: merge(it, itScheduled),
+  nl: merge(nl, nlScheduled),
+};
 
 export function blogSlugs(lang: Lang): BlogSlugs {
   return SLUGS[lang];

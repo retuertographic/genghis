@@ -35,7 +35,8 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "check": "npm run lint && npm run typecheck && npm run build"
+    "check": "npm run lint && npm run typecheck && npm run build",
+    "blog:pdf": "node scripts/blog-schedule-pdf.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.3.0",

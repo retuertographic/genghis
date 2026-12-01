@@ -3,7 +3,7 @@ import { BASE_PATH, SITE_URL } from "../data";
 import { DEFAULT_LANG, getDictionary, LANGS, localizedPath, type Lang } from "../i18n";
 import { BlogArticlePage, BlogIndexPage, BlogSectionPage, coverSrc } from "./blog-pages";
 import { getBlogContent } from "./content";
-import { BLOG_SECTIONS, POSTS, type PostId, type SectionId } from "./posts";
+import { BLOG_SECTIONS, PUBLISHED_POSTS as POSTS, type PostId, type SectionId } from "./posts";
 import { blogNeutralPath, blogSlugs, resolveBlogPath } from "./slugs";
 
 /* Route modules for /blog/, /blog/<section>/ and /blog/<section>/<article>/ in every language. */

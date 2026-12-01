@@ -6,11 +6,16 @@ on:
       - ccr-8a35e84f-0mt3pm
       - main
   workflow_dispatch:
+  # Daily rebuild: blog articles are published automatically on their date (see blog/posts.ts).
+  # 06:05 UTC = 06:05 (winter) / 07:05 (summer) in the Canary Islands.
+  schedule:
+    - cron: "5 6 * * *"
 
 permissions:
   contents: read
   pages: write
   id-token: write
+  actions: write
 
 concurrency:
   group: pages
@@ -22,6 +27,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          # Scheduled runs always publish main (pushes publish the pushed branch).
+          ref: ${{ github.event_name == 'schedule' && 'main' || github.ref }}
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -46,6 +54,17 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: ./out
+
+  keepalive:
+    # GitHub pauses scheduled workflows after 60 days without commits; re-enabling it daily keeps the
+    # automatic blog publishing running even when nobody touches the repository.
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Keep the daily schedule enabled
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/pages.yml/enable"
+        env:
+          GH_TOKEN: ${{ github.token }}
 
   deploy:
     needs: build
