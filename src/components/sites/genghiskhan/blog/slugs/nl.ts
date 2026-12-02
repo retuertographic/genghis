@@ -1,6 +1,6 @@
-import type { BlogSlugs } from "../posts";
+import type { BaseBlogSlugs } from "../posts";
 
-export const nl: BlogSlugs = {
+export const nl: BaseBlogSlugs = {
   sections: {
     experience: "de-beleving",
     menu: "onze-menukaart",

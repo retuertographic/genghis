@@ -11,7 +11,7 @@ import { BgSection, Display } from "../shared";
 import { Tilt } from "../tilt";
 import { getBlogContent, readingMinutes } from "./content";
 import { Markdown } from "./markdown";
-import { BLOG_SECTIONS, POSTS, type BlogContent, type BlogPost, type PostId, type SectionId } from "./posts";
+import { BLOG_SECTIONS, PUBLISHED_POSTS as POSTS, type BlogContent, type BlogPost, type PostId, type SectionId } from "./posts";
 import { ShareButtons } from "./share-buttons";
 import { blogPath } from "./slugs";
 
@@ -137,6 +137,25 @@ function BlogCta({ lang, t }: { lang: Lang; t: Dictionary["blog"] }) {
         </div>
       </div>
     </section>
+  );
+}
+
+/** End of every article: "Book Now" opens the reservation system (dish.co) in a modal, plus a link to the menu. */
+function ArticleBookingCta({ lang, t }: { lang: Lang; t: Dictionary["blog"] }) {
+  return (
+    <aside className="mt-[36px] rounded-[14px] border border-[#cfa670]/40 bg-[#0c0a1f] px-[26px] py-[30px] text-center text-white">
+      <h2 className="font-cinzel text-[24px] font-semibold uppercase leading-[1.2] tracking-[-0.5px] max-md:text-[20px]">{t.ctaTitle}</h2>
+      <p className="mx-auto mt-[10px] max-w-[520px] font-poppins text-[14px] leading-[22px] text-white/75">{t.ctaText}</p>
+      <div className="mt-[20px] flex flex-wrap items-center justify-center gap-[12px]">
+        <BookNowButton className="border-[#cfa670] bg-[#cfa670] px-[32px] py-[15px] text-[17px] hover:border-white hover:bg-white hover:text-black" />
+        <Link
+          href={localizedPath(lang, "/menu/")}
+          className="rounded-[10px] border-[3px] border-white/70 px-[26px] py-[12px] font-poppins text-[15px] leading-[18px] text-white transition-colors hover:border-[#cfa670] hover:text-[#cfa670]"
+        >
+          {t.seeMenu}
+        </Link>
+      </div>
+    </aside>
   );
 }
 
@@ -282,6 +301,7 @@ export function BlogArticlePage({ lang, id }: { lang: Lang; id: PostId }) {
           <div className="gk-prose">
             <Markdown body={text.body} lang={lang} />
           </div>
+          <ArticleBookingCta lang={lang} t={t} />
           <div className="mt-[40px] flex flex-wrap items-center justify-between gap-[20px] border-t border-[#eee] pt-[24px]">
             <ShareButtons url={url} title={text.title} labels={{ share: t.share, copyLink: t.copyLink, linkCopied: t.linkCopied }} />
             <Link href={blogPath.index(lang)} className="flex items-center gap-[8px] font-poppins text-[14px] text-[#222529] transition-colors hover:text-[#cfa670]">
@@ -295,7 +315,6 @@ export function BlogArticlePage({ lang, id }: { lang: Lang; id: PostId }) {
         <Display className="mb-[26px] text-center text-[30px] leading-[34px] text-black max-md:text-[24px] max-md:leading-[28px]">{t.related}</Display>
         <CardGrid lang={lang} posts={related} content={content} t={t} />
       </section>
-      <BlogCta lang={lang} t={t} />
     </article>
   );
 }

@@ -1,6 +1,6 @@
-import type { BlogContent } from "../posts";
+import type { BaseBlogContent } from "../posts";
 
-export const en: BlogContent = {
+export const en: BaseBlogContent = {
   sections: {
     experience: {
       name: "The Experience",
